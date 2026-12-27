@@ -110,7 +110,7 @@ print(coin[:12].hex(" "), "...")
 text = expand(coin, 700, deepcopy(english))
 text = text.decode("ascii", "ignore")
 text = " ".join(text.split())
-for row in textwrap.wrap(text, 52)[:9]:
+for row in textwrap.wrap(text, 38)[:12]:
     print(row)
 
 
@@ -161,5 +161,5 @@ part = back[same - 50:same + 160]
 # show only the printable characters
 part = part.decode("ascii", "ignore")
 part = re.sub("[^!-~]+", " ", part)
-for row in textwrap.wrap(part, 52):
+for row in textwrap.wrap(part, 38):
     print(row)
