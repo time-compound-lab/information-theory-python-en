@@ -32,12 +32,12 @@ def fair_trial(n, k):
     return rng.random() > 1 / ds.count(d)
 
 
+print("length  ties lose  draw lots")
 for k, n, tries in ((2, 8, 20000), (10, 40, 1500)):
     a = sum(trial(n, k) for _ in range(tries)) / tries
     b = sum(fair_trial(n, k)
             for _ in range(tries)) / tries
-    print(f"length {n:2}  ties lose {a:.3f}",
-          f" draw lots {b:.3f}")
+    print(f"{n:6} {a:10.3f} {b:10.3f}")
 
 
 from math import comb

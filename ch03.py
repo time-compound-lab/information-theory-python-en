@@ -48,10 +48,10 @@ print("10 / D =", round(10 / kl(loaded, fair), 1),
 
 from math import exp, log
 
+print(" nats   bits  equal choices")
 for loss in (2.303, 1.32, 0.693, 0.1):
-    print(f"{loss:5} nats =",
-          f"{loss / log(2):.3f} bits,",
-          f"like {exp(loss):5.2f} equal choices")
+    print(f"{loss:5} {loss / log(2):6.3f}",
+          f"{exp(loss):14.2f}")
 
 
 from collections import Counter

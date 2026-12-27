@@ -14,13 +14,14 @@ with contextlib.redirect_stdout(io.StringIO()):
     exec((ROOT / "ch08.py").read_text(encoding="utf-8"))
 
 packed = zlib.compress(ali[:60000], 9)
+print("        size  zlib    xz bzip2  ours")
 for name, data in (
-        ("info.py", open("info.py", "rb").read()),
-        ("packed ", packed)):
+        ("source", open("info.py", "rb").read()),
+        ("packed", packed)):
     c = costs(data, Predictor())
-    print(name, len(data), "->",
-          *rivals(data).values(),
-          "ours", round(sum(c) / 8))
+    sizes = (len(data), *rivals(data).values(),
+             round(sum(c) / 8))
+    print(name + "".join(f"{n:6}" for n in sizes))
 
 
 mixed = list(story)

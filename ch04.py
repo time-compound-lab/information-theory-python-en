@@ -43,7 +43,7 @@ for words in (["0", "1", "01", "10"],
               ["0", "01", "011"],
               ["0", "10", "110", "111"],
               ["01", "1", "011", "10"]):
-    print(words, "spent", spent(map(len, words)),
+    print(*words, "spent", spent(map(len, words)),
           "->", two_readings(words))
 
 
@@ -61,10 +61,12 @@ def count_good(lengths):
     return good, total
 
 
+print("lengths          spent  usable")
 for ls in ((1, 2, 3, 3), (2, 2, 2, 2), (1, 2, 2, 3),
            (1, 1, 3, 3), (2, 2, 2, 2, 3)):
-    print(ls, "spent", spent(ls), "usable %d of %d"
-          % count_good(ls))
+    good, total = count_good(ls)
+    print(f"{str(ls):15} {spent(ls):6}",
+          f" {good} of {total}")
 
 
 from info import kl

@@ -71,9 +71,9 @@ pairs = [story[i:i + 2]
          for i in range(0, len(story), 2)]
 # a whole word, or one mark or space
 words = re.findall("[A-Za-z]+|[^A-Za-z]", story)
+print("         kinds  bits   count   bytes")
 for name, seq in (("letters", story),
                   ("pairs", pairs), ("words", words)):
     h = entropy(shares(seq).values())
-    print(f"{name:7} {len(shares(seq)):4} kinds",
-          f"{h:.2f} bits x {len(seq):6}",
-          f"= {h * len(seq) / 8:,.0f} bytes")
+    print(f"{name:7} {len(shares(seq)):6} {h:5.2f}",
+          f"{len(seq):7} {h * len(seq) / 8:7,.0f}")

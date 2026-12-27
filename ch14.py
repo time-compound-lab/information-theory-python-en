@@ -84,6 +84,7 @@ for p in (0.05, 0.06, 0.07, 0.075, 0.08, 0.09):
           f"{b:7} {t:7.0f}")
 
 
+print("errors left in 5 tries")
 for rounds in (60, 600):
     wrong = []
     for seed in range(5):
@@ -91,4 +92,4 @@ for rounds in (60, 600):
         got, _, _ = gossip(
             large, receive([0] * 6000, 0.09), rounds)
         wrong.append(sum(got))
-    print(f"{rounds:3} rounds, errors left:", *wrong)
+    print(f"{rounds:3} rounds:", *wrong)

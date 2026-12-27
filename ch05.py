@@ -58,14 +58,15 @@ def restore(z, size):
     return bytes(out)
 
 
+print("            size   line packed  same")
 for name in ("alice", "alice_fr"):
     data = open(f"text/{name}.txt", "rb").read()
     z = shrink(data)
     h = entropy(shares(data).values())
     ok = restore(z, len(data)) == data
-    print(f"{name:8} {len(data)}",
-          f"line {h * len(data) / 8:.0f}",
-          f"packed {len(z)} restored {ok}")
+    print(f"{name:8} {len(data):7}",
+          f"{h * len(data) / 8:6.0f}",
+          f"{len(z):6}  {ok}")
 
 
 import zlib

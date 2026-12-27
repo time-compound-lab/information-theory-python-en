@@ -139,13 +139,13 @@ def tool(data, strategy):
 
 fra = open("text/alice_fr.txt", "rb").read()
 for name, data in (("English", ali), ("French", fra)):
-    mine = [len(deflate(parse(data, t)))
-            for t in (4, 64, 1000)]
     print(name)
-    print("  ours, trying 4, 64, 1000:", *mine)
-    print("  zlib, fixed tables:      ",
+    for t in (4, 64, 1000):
+        print(f"  ours, {t:4} tries  ",
+              len(deflate(parse(data, t))))
+    print("  zlib, fixed tables",
           tool(data, zlib.Z_FIXED))
-    print("  zlib, tables per file:   ",
+    print("  zlib, own tables  ",
           tool(data, zlib.Z_DEFAULT_STRATEGY))
 
 

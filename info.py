@@ -157,9 +157,9 @@ class Predictor:
     def turn(self):
         """New byte: the seven each find their page"""
         self.node = 1
-        memory = self.memory
+        memory, past = self.memory, self.past
         self.pages = [
-            memory.setdefault(self.past[9 - k:], {})
+            memory.setdefault(past[9 - k:], {})
             for k in ORDERS]
 
     def guess(self):
